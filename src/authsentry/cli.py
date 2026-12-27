@@ -1,6 +1,7 @@
 """Command-line interface."""
 
 import argparse
+import os
 import sys
 from http.client import HTTPException
 from pathlib import Path
@@ -53,10 +54,10 @@ def _scan(args: argparse.Namespace) -> None:
                 print(f"warning: no AI explanations ({type(error).__name__}). "
                       "Is Ollama running?", file=sys.stderr)
                 break
-    print(report.terminal(parsed, alerts, notes))
     if args.report:
         Path(args.report).write_text(report.html_report(parsed, alerts, notes), encoding="utf-8")
-        print(f"\nReport written to {args.report}")
+        print(f"Report written to {args.report}\n")
+    print(report.terminal(parsed, alerts, notes))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -76,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
             _scan(args)
         else:
             print(evaluate.format_results(*evaluate.run()))
+    except BrokenPipeError:  # output piped into `head` and similar
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
     except (OSError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
