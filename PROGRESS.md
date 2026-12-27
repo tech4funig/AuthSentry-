@@ -1,12 +1,9 @@
 # Progress
-- [x] 0 Plan (docs/PLAN.md, project skeleton)
-- [ ] 1 Parser  <- next
-- [ ] 2 Generator
-- [ ] 3 Rule detector
-- [ ] 4 ML detector
-- [ ] 5 Evaluation
-- [ ] 6 CLI and reports
-- [ ] 7 AI explanations
-- [ ] 8 CI, docs, final review
+All phases (0 to 8) are implemented.
 
-Add in later phases: `generate --scenario normal` (needed for the `train` input).
+Not verified yet:
+- GitHub Actions has not run (runs after the first push).
+- `--explain` with a real Ollama model.
+- Any real-world log.
+
+Next idea: tune rule thresholds on validation data, then evaluate on a new test set.

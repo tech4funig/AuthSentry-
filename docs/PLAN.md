@@ -52,7 +52,8 @@ tests/          one test file per module
 - One labelled attack (episode) is **detected** if at least one alert overlaps it in time
   and shares a source IP. Several alerts on one episode count once.
 - Recall = detected episodes / all episodes.
-- Precision = alerts matching an episode / all alerts. The rest are false positives.
+- A false positive is an alert where under half of the failures come from overlapping attacks.
+- Precision = detected episodes / (detected episodes + false positives).
 - F1 combines both. Overlapping windows are merged into one alert first.
 - Per attack type we report **recall only**: a false alert belongs to no attack type.
 
