@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+# real logs, labels, models, reports
+*.log
+*.log.*
+*.labels.json
+*.joblib
+*.joblib.sig
+report*.html
+!tests/fixtures/*.log
